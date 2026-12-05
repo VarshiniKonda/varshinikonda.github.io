@@ -51,6 +51,7 @@ const internships = [
     duration: "4 Weeks",
     certificateDate: "2 October 2026",
     certificateDateISO: "2026-10-02",
+    internshipType: "Supervised Online Internship",
     descriptions: [
       "Completed practical Python development tasks.",
       "Worked on real-world project delivery.",
@@ -66,6 +67,7 @@ const internships = [
     duration: "6 Weeks",
     certificateDate: "27 November 2026",
     certificateDateISO: "2026-11-27",
+    internshipType: "Online Internship",
     descriptions: [
       "Completed a six-week internship program in Machine Learning and Artificial Intelligence.",
       "Gained practical exposure to machine learning concepts and AI applications.",
@@ -87,6 +89,7 @@ function renderInternships() {
     <article class="internship-card reveal">
       <div class="internship-card-top">
         <span class="internship-number">INTERNSHIP / ${String(index + 1).padStart(2, "0")}</span>
+        <span class="internship-type">${internship.internshipType}</span>
       </div>
       <h3>${internship.company}</h3>
       <p class="internship-role">${internship.role}</p>
