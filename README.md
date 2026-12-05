@@ -17,6 +17,7 @@ Add a portfolio screenshot at `assets/screenshot.png` and embed it here when rea
 - Animated role text, subtle hero background, and scroll-reveal effects
 - Reduced-motion support, keyboard focus styles, and a skip link
 - Filterable project cards rendered from an editable JavaScript array
+- Internship experience cards rendered from an editable JavaScript array
 - Email copy button and a validated contact form ready for Formspree
 - SEO metadata, social-sharing cards, and a custom SVG favicon
 
@@ -38,5 +39,6 @@ Add a portfolio screenshot at `assets/screenshot.png` and embed it here when rea
 ## Placeholders to fill in
 
 - `[PLACEHOLDER: Hostel repository URL]` — the Hostel Management project GitHub URL in `script.js`
+- Internship certificate links are managed by the `certificate` fields in the `internships` array in `script.js`. The current entries link to the certificate images in `assets/`; update those paths when replacing the files.
 - `[FORMSPREE_URL]` — your Formspree form endpoint in the contact form `action` in `index.html`
 - Add `assets/screenshot.png` if you want a screenshot in this README (optional)

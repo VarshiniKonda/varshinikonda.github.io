@@ -44,10 +44,65 @@ const projects = [
   }
 ];
 
+const internships = [
+  {
+    company: "SkillAudit.ai",
+    role: "Python Development Intern",
+    duration: "4 Weeks",
+    certificateDate: "2 October 2026",
+    certificateDateISO: "2026-10-02",
+    internshipType: "Supervised Online Internship",
+    descriptions: [
+      "Completed practical Python development tasks.",
+      "Worked on real-world project delivery.",
+      "Gained experience with GitHub portfolio submissions and professional reporting.",
+      "Developed practical skills in Python, Flask, OOP concepts, and REST API development through internship assignments."
+    ],
+    stack: ["Python", "Flask", "OOP", "REST APIs"],
+    certificate: "/assets/SkillAudit%20Internship.jpg"
+  },
+  {
+    company: "Skill Nexis",
+    role: "Machine Learning & AI Intern",
+    duration: "6 Weeks",
+    certificateDate: "27 November 2026",
+    certificateDateISO: "2026-11-27",
+    internshipType: "Online Internship",
+    descriptions: [
+      "Completed a six-week internship program in Machine Learning and Artificial Intelligence.",
+      "Gained practical exposure to machine learning concepts and AI applications.",
+      "Developed understanding of data preprocessing, model development, and model evaluation."
+    ],
+    stack: ["Machine Learning", "Artificial Intelligence", "Data Preprocessing", "Model Development", "Model Evaluation"],
+    certificate: "/assets/SkillNexis%20Internship.png"
+  }
+];
+
 const githubIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.2-1.5 6.2-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.2-.4-3.8 1.4a13.2 13.2 0 0 0-6.9 0C5.5 1.2 4.3 1.5 4.3 1.5a4.8 4.8 0 0 0-.1 3.6 5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.2 6.4 6.2 6.7a3.4 3.4 0 0 0-.9 2.7V22"></path></svg>';
 const arrowIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg>';
 const projectsGrid = document.querySelector("#projects-grid");
 const projectCount = document.querySelector("#project-count");
+const internshipsGrid = document.querySelector("#internship-grid");
+
+function renderInternships() {
+  internshipsGrid.innerHTML = internships.map((internship, index) => `
+    <article class="internship-card reveal">
+      <div class="internship-card-top">
+        <span class="internship-number">INTERNSHIP / ${String(index + 1).padStart(2, "0")}</span>
+        <span class="internship-type">${internship.internshipType}</span>
+      </div>
+      <h3>${internship.company}</h3>
+      <p class="internship-role">${internship.role}</p>
+      <dl class="internship-meta">
+        <div><dt>Duration</dt><dd>${internship.duration}</dd></div>
+        <div><dt>Certificate issued</dt><dd><time datetime="${internship.certificateDateISO}">${internship.certificateDate}</time></dd></div>
+      </dl>
+      <ul class="internship-descriptions">${internship.descriptions.map((description) => `<li>${description}</li>`).join("")}</ul>
+      <div class="internship-stack" aria-label="Relevant skills">${internship.stack.map((item) => `<span class="stack-chip">${item}</span>`).join("")}</div>
+      ${internship.certificate ? `<div class="internship-actions"><a class="project-link" href="${internship.certificate}" target="_blank" rel="noopener noreferrer">${arrowIcon}View Certificate</a></div>` : ""}
+    </article>
+  `).join("");
+}
 
 function isPlaceholder(value) {
   return value.startsWith("[PLACEHOLDER:");
@@ -83,6 +138,7 @@ function renderProjects(filter = "all") {
 }
 
 renderProjects();
+renderInternships();
 
 document.querySelectorAll(".filter-button").forEach((button) => {
   button.addEventListener("click", () => {
